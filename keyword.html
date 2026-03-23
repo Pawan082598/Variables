@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1280px-Unofficial_JavaScript_logo_2.svg.png" type="image">
+    <link rel="stylesheet" href="style.css">
+    <title>keywords</title>
+</head>
+<body>
+    <h2>Var</h2>
+    <p>var is keyword that we use to declare the variable.</p>
+    <textarea rows="1" cols="10">var a = 10;</textarea>
+     <p>👉 Here:- <br></p>
+     <ul>
+    <li>a = variable name</li>
+     <li>10 = value stored</li>
+    </ul>
+    <p><b>Key properties of var:-</b></p>
+    
+    <p><b>1.Redeclaration is allowed</b></p>
+    <textarea rows="4" cols="24">var a = 10;
+                                 var a = 20; // allowed
+    </textarea>
+    <p>👉 Final value: 20</p>
+    <p><b>2.Re-assignment is allowed</b></p>
+    <textarea rows="4" cols="24">var a = 12;
+                                 a = 24; // allowed
+    </textarea>
+    <p><b>3. 🌍 Function Scope (NOT block scope)</b></p>
+    <textarea rows="7" cols="30">if (true) {
+                                 var a = 10;
+                                }
+                                console.log(a); // ✅ 10
+    </textarea>
+    <p>
+👉 Even inside { }, var is accessible outside<br>
+👉 Because it is function-scoped, not block-scoped</p>
+<p><b>4.Hoisting Behaviour</b></p>
+<textarea rows="3" cols="35">
+console.log(a); // ✅ undefined
+var a = 5;
+</textarea>
+<p>👉Internally:-</p>
+<textarea rows="4" cols="18">
+var a = undefined;
+console.log(a);
+a = 5;</textarea>
+<p><b>🔥 Why var is considered risky</b></p>
+
+<p>👉 Because:</p>
+<ul>
+<li>It ignores block scope</li>
+<li>Allows redeclaration</li>
+<li>Can cause unexpected bugs</li>
+</ul>
+<h2>Let</h2>
+<p><b>Let</b> is a keyword in javaScript used to declare variables. It was introduced in ES6(modern JavaScript) and behaves differently from <b>var</b>.</p>
+<p><b>🔷1.Basic Definition</b></p>
+<p><b>Let</b> is used to declare a variable that can be changed later(reassigned),but cannot be redeclared in the same scope.</p>
+<textarea rows="3" cols="45">
+let x = 10;      // Declaration + initialization
+x = 20;          // re-assignment (allowed)
+</textarea>
+<p><b>🔷KeyProperties of Let:-</b></p>
+<p><b>✅ 1. Block Scope</b></p>
+<p><b>Let</b> is block-scoped, meaning it only exists inside { } (like in if,for,functions).</p>
+<textarea rows="7" cols="45">
+if (true) {
+   let a = 5;
+   console.log(a);    // ✅ 5
+}
+console.log(a);  // ❌ Error (a is not defined)
+</textarea>
+<p>👉 So <b>Let</b> stays limited to its block.</p>
+<p><b>❌ 2. No Re-declaration</b></p>
+<p>You can't declare the same variable again in the same scope.</p>
+<textarea rows="3" cols="55">
+let x = 10;
+let x = 20;    // ❌ Error (redeclaration not allowed)
+</textarea>
+<p>But in different blocks, it's fine:</p>
+<textarea rows="5" cols="45">
+let x = 10;
+
+if (true) {
+    let x = 20;    // ✅ different scope
+}
+</textarea>
+<p><b>✅ 3. Re-assignment Allowed</b></p>
+<p>You can change its value anytime.</p>
+<textarea rows="3" cols="22">
+let x = 5;
+x = 15;  // ✅ allowed
+</textarea>
+<p><b>4. Temporal Dead Zone (TDZ)</b></p>
+<p><b>Let </b>variables are not usable before declaration.</p>
+<textarea rows="3" cols="45">
+console.log(a);     // ❌ Reference Error
+let a = 5;
+</textarea>
+<p>👉 Memory is created, but it stays in Temporal Dead Zone until the line where it is declared.</p>
+<p><b>5. Not Attached to Global Object</b></p>
+<p>Unlike <b> var,let</b> does not attach to <b>window (in browsers)</b></p>
+<textarea rows="3" cols="40">
+let x = 10;
+console.log(window.x);  // ❌ undefined
+</textarea>
+<p><b>Extra Note:-</b></p>
+<p><b>🌍 Global Object:-</b></p>
+<p><b>🔷 what is the Global Object in JavaScript ?</b></p>
+<p>The global object is a special object that is automatically created by JavaScript. It acts as the top-level container for everything that exists globally.</p>
+<p>👉 In Simple words:</p>
+<p>it is the object where all global variables and functions are stored.</p>
+<p><b>we found different names of global object in different environment.</b></p>
+<table style= "width:100%; border-collapse:collapse;display: table-row;">
+    <tr style="text-decoration: solid;">
+    <td><b>Environment</b></td>
+    <td><b>|Global Object Name</b></td>
+    </tr>
+    <tr>
+    <td>Browser</td>
+    <td><b>|</b>window</td>
+       
+    </tr>
+    <tr>
+    <td>Node.js</td>
+    <td><b>|</b>global</td>
+       
+    </tr>
+    <tr>
+    <td>Modern JS(standard)</td>
+    <td><b>|</b>globalThis</td>
+    </tr>
+</table>
+<p>👉<b>globalThis</b> is the standard way to access the global object everywhere.</p>
+<p><b>🔷 2. Example (Browser)</b></p>
+<textarea rows="4" cols="30">
+var a = 10;
+
+console.log(window.a);  // 10
+</textarea>
+<p>👉 Here's what happens:</p>
+<ul>
+    <li>You created a global variable <b>a</b></li>
+    <li>JavaScript automatically attached it to <b>window</b></li>
+</ul>
+<p>So internally:</p>
+<textarea rows="2" cols="20">
+window.a === a // true
+</textarea>
+<p><b>🔷 3. Important Rule </b></p>
+<p><b>✅ var</b> attaches to global object</p>
+<textarea rows="3" cols="25">
+var x = 5;
+console.log(window.x); //5
+</textarea>
+<p><b>❌ let </b> and <b> const</b> do not attach</p>
+<textarea rows="3" cols="30">
+let y = 10;
+console.log(window.y); // undefined
+</textarea>
+<p>👉 This is a key difference:</p>
+<ul>
+    <li><b>var</b> ➡️ becomes property of global object</li>
+    <li><b>let/const</b> ➡️ stay in separate memory (not inside global object)</li>
+</ul>
+<p><b>Extra Tip:</b></p>
+<p>There are two different internal storage areas in JavaScript:</p>
+<p><b>1.Global Object(e.g.,window)</b></p>
+<ul>
+    <li>Stores:<b> var </b> variables and global functions</li>
+</ul>
+<p><b>2.Global Lexical Environment</b></p>
+<ul>
+    <li>Stores:<b> let </b> and <b> const </b>variables</li>
+</ul>
+
+<p><b>🔷 What Really Happens Internally</b></p>
+<p>When JavaScript runs your code, it creates a <b>Global Execution Context,</b> which has:</p>
+<ul>
+    <li><b>Object Environment Record </b> ➡️ linked to global object(window)</li>
+    <li><b>Lexical Environment Record </b> ➡️ separate storage </li>
+</ul>
+<p><b>✅ var </b> goes here:</p>
+<textarea rows="2" cols="20">
+var a = 20;
+</textarea>
+<p>👉 Stored in:</p>
+<ul>
+    <li>Global Object (window.a = 10)</li>
+</ul>
+<p><b>✅ let / const </b> go here:</p>
+<textarea rows="4" cols="30">
+let b = 20;
+const c = 30;
+</textarea>
+<p>👉 Stored in:</p>
+<ul>
+    <li>Lexical Environment (Not in "window")</li>
+</ul>
+<p>In simple words:</p>
+<p>Suppose there is room, and there are two boxes in the room and whatever you want to store you have to put in one of those boxes.so, here that room is global scope. and boxes are object environment record and lexical environment record and for what data , which box will be taken in use is decide on the basis of keywords (var,let and const)</p>
+<h2>Const</h2>
+<p>Const is a keyword in javascript and we use it declare the variables.</p>
+<p><b>let</b> and <b>Const</b> are similar in many ways but there are some major differences.</p>
+<p><b>1. Re- assignment</b></p>
+<textarea rows="5" cols="25">
+let a = 10;
+a = 20;    // ✅ allowed
+
+const b = 10;
+b = 20;    // ❌ Error
+</textarea>
+<p><b>👉 Const </b> = binding is fixed</p>
+<p><b>👉 let </b> = binding can change</p>
+
+<p><b> 2. Initialization Requirement </b></p>
+<textarea rows="3" cols="25">
+let x;  // ✅ allowed
+const y;   // ❌ Error
+</textarea>
+
+<p><b>👉 Const</b> must be initialized at the time of declaration</p>
+<p><b>✅ 3. Mutability Confusion</b></p>
+<p>This is where many get confused:</p>
+<textarea rows="3" cols="35">
+const obj = {name:"Pawan"};
+obj.name = "Singh"; // ✅ allowed
+</textarea>
+<p>👉 Why allowed ? </p>
+<p>Because:</p>
+<ul>
+    <li><b>const </b> protects the reference</li>
+    <li>Not the internal data</li>
+</ul>
+<p>❗Only this is not allowed:</p>
+<textarea rows="2" cols="25">
+obj = {}; // ❌ Error
+</textarea>
+<p><b>Extra Note:</b></p>
+<p><b>Reference</b></p>
+<p>👉 A reference is simply:</p>
+<p>The memory address (location) where a value is stored.</p>
+<p>Example:</p>
+<textarea rows="2" cols="30">
+const obj = {name: "Pawan"};
+</textarea>
+<p>Internally:</p>
+<ul>
+    <li>A memory location is created (let's say: <b>0x101</b>)</li>
+    <li>Object <b> { name: "Pawan" }</b> is stored there</li>
+    <li>Variable <b> obj </b> stores the reference (address) ➡️ <b> 0x101</b></li>
+</ul>
+<p>👉 so:</p>
+<textarea rows="2" cols="35">
+obj ➡️ 0x101 ➡️ { name: "Pawan" }
+</textarea>
+
+<p><b>What Actually locks</b></p>
+
+<p>👉<b> const </b> locks thsi:</p>
+<textarea rows="2" cols="35">
+obj ➡️ 0x101  ❌ cannot change    
+</textarea>
+
+<p>👉 But it does NOT lock this:</p>
+<textarea rows="2" cols="45">
+{ name: "Pawan"} ✅ can change internally
+</textarea>
+
+<p>If you want that your data can't be change so we can use <b>freeze method</b> , it will fix the data.</p>
+<textarea rows="2" cols="20">
+Object.freeze(obj);
+</textarea>
+</body>
+</html>

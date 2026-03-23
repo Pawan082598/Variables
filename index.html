@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1280px-Unofficial_JavaScript_logo_2.svg.png" type="image">
+    
+    <link rel="stylesheet" href="style.css">
+    <title>Variables</title>
+</head>
+<body>
+    <h1>Variables</h1>
+    <h2>Definition(Professional)</h2>
+    <p>A variable is a named storage location in memory used to hold data. In JavaScript, variables are declared using var, let, or const, which define how the variable behaves.</p>
+    <h2>Definition(layman's Language)</h2>
+    <p>Think or take javascript like a large shelf, which have lots of sections and spaces which we can use to keep or hold things.whatever we write, it saves in javascript's memory and each thing have their separate space whether it is a string,number and other datatypes or things like "=" , ";" etc.</p>
+    <p>Suppose you a packet of sugar and To keep that safe and want use again and again. you put it in a box. and for identification you put a name tape on that box. so that next time when you want to use the sugar you can identify it by its name.</p>
+    <p>Similarly, when we need to store some data. we make variables. variables are name which we give to the storage in which we store our data. There are certain rules which are mandatory to follow to give a name.
+    There are three keywords which we use before named our variables. This is not mandatory to use , we can also make variables without them. we use these keywords to decide the nature of the variables.  </p>
+    <p>Example: Suppose you have to store a data of students. you need to store his/her name, rollno.,and class etc.and there are lots of student so you have to keep or arrange data in a systematic way , so that you can easily access that whenever you want.So this is the situation where we need variables.</p>
+    <h2>Keywords(var,let and const)</h2>
+    <p>Keywords are words that are reserved in JavaScript that have a predefined meaning and are used to perform some specific tasks in a program.</p>
+    <p>We have lots of reserved words in JavaScript but here we only talk about the three. </p>
+    <b>
+    <ol>
+        <li><a href="./keyword.html" target="_blank">Var</a></li>
+         <li><a href="./keyword.html" target="_blank">let</a></li>
+          <li><a href="./keyword.html" target="_blank">Const</a></li>
+    </ol></b>
+    <p>Extra tip: 
+        <br>
+    <b>Redeclaration</b>: Declaring a variable again in a same scope and with same keyword is known as redeclaration.<br>
+<b>Reassignment</b>: re-assigning or update a value is known as reassignment.</p>
+<p>In simple words:<br> Creating a variable with the keyword , is known as declaration(Note:it is not necessary to create a variable with keyword, you can also make variable without using keyword, but it is not a good practice).when we declare or create a variable with same keyword and in the same scope again, so its known as Redeclaration.<br>For example:<br>var a = 10;<br>var a;<br>(Note: it is not necessary to update or assigning value for declaration).<br>var a = 10;<br>{<br>var a = 20;<br>}<br>It is not a redeclaration because here variables are not in the same scope.</p>
+<h2>Important Points:</h2>
+<h2>Scope</h2>
+<p>Scope refers to the accessible area of the variable. it is range in which we can access a variable.</p>
+<h3>Generally we have three types of scope</h3>
+<b><ol><li>Global Scope</li>
+<li>Funtion Scope</li>
+<li>Block Scope</li></ol></b>
+<p><b>1.Global Scope:</b>In this type of scope we can access the variable from anywhere in the page.</p>
+<p><b>2.Function Scope:</b>In this type of scope variable can only be accessible inside the fuction.<br>For example:function test(){<br>var a = 10;<br>}<br>console.log(b); &ensp; X Error </p>
+<p><b>Block Scope:</b>Here variable only can accessible inside the blocks {}.</p>
+<p><b>Note:</b><br>Some people get confused here they think function and block scope look similar. but sometimes there are large function which have many functions inside them, we can also call them nested functions. so in that situation variable is accessible in whole function. but in block scope variable only accessible in curly braces.</p>
+<h2>Hoisting</h2>
+<p>Hoisting is JavaScript's behavior where variable and function declarations are moved to the top of their scope during the creation phase, before code execution.</p>
+<p>Example:<br>console.log(a);<br>var a = 12;</p>
+<p>How JavaScript sees it:
+    <br>
+<br>var a;&ensp;// declaration hoisted (initialized with undefined)<br>
+console.log(a);&ensp;// undefined<br>
+a = 5;&ensp;// assignment happens later</p>
+<p>Note: Declarations are moved to the top, But initialization depends on the keyword</p>
+<p>All this up and down is happening internally we can't see it at the screen.</p>
+<h2>Initialization</h2>
+<p>Intialization means assigning a value to the variable.
+<br>    
+<br>Example:<br>var a;&ensp;&ensp;// Declaration<br>a = 10;&nbsp;//Intialization
+<br>
+<br>
+<b>Quick Summary</b>
+<br>
+Declaration → creating a variable
+<br>
+Initialization → assigning a value
+<br>
+If not initialized → value is undefined</p>
+<h2>JavaScript runs code in two phases</h2>
+<ol>
+  <li><b>Creation Phase</b></li>
+  <li><b>Execution Phase</b></li>
+
+</ol>
+<p><b>Creation Phase</b>, In this phase javascript creates a memory for the variables.</p>
+<p><b>Execution Phase</b>, In this phase it reads the code line by line, and if all correct it gives an expected output otherwise throw an error.</p>
+<h2>Temporal Dead Zone(TDZ)</h2>
+<p>TDZ starts at creation phase and ends exactly when initialization line executes.
+  <br>  
+<br>
+
+In simple words:
+
+<br>
+<br>
+Suppose you write a code.
+<b>
+<br>
+<br>
+let a;
+
+<br>
+<br>
+a = 5;
+
+<br>
+<br>
+console.log(a);</p>
+</b>
+<textarea rows="7" cols="30">Creation Phase:
+a → created → TDZ start
+
+Execution Phase:
+let a → initialized → TDZ end
+console.log(a) → undefined</textarea>
+<p><b>Note: &ensp; If you try access the variable in the Temporal Dead Zone, it will give you an "reference error"</b></p>
+<p><b>Example:</b>
+<br>
+<br>
+<b>
+console.log(a);
+<br>
+<br>
+let a = 5;
+<br>
+<br>
+what Happen Internally: 
+<br>
+<br>
+let a; &nbsp;    hoisting and TDZ start
+<br>
+<br>
+console.log(a);     &nbsp; the initailization is taking place in next line but we are trying to access the variable here so it give an reference error. because we are trying to access in TDZ.
+<br>
+<br>
+let a = 5;   &nbsp;      TDZ ends here
+
+
+
+
+
+
+</b>
+
+
+
+
+
+</p>
+</body>
+</html>
